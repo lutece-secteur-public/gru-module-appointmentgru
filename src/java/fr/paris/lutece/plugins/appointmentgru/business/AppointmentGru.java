@@ -57,7 +57,7 @@ public class AppointmentGru
     private String _strFixedPhoneNumber;
 
     /** The _n type of the demand */
-    private int _nDemandeTypeId;
+    private String _strDemandeTypeId;
 
     /**
      * Instantiates a new appointment gru.
@@ -178,18 +178,18 @@ public class AppointmentGru
     /**
      * @return the DemandeTypeId
      */
-    public int getDemandeTypeId( )
+    public String getDemandeTypeId( )
     {
-        return _nDemandeTypeId;
+        return _strDemandeTypeId;
     }
 
     /**
-     * @param nDemandeTypeId
+     * @param strDemandeTypeId
      *            the DemandeTypeId to set
      */
-    public void setDemandeTypeId( int nDemandeTypeId )
+    public void setDemandeTypeId( String strDemandeTypeId )
     {
-        this._nDemandeTypeId = nDemandeTypeId;
+        this._strDemandeTypeId = strDemandeTypeId;
     }
 
 }

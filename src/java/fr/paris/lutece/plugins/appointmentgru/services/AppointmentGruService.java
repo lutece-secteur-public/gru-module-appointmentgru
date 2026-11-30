@@ -35,7 +35,7 @@ package fr.paris.lutece.plugins.appointmentgru.services;
 
 import java.util.List;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import fr.paris.lutece.plugins.appointment.business.appointment.Appointment;
 import fr.paris.lutece.plugins.appointment.service.AppointmentResponseService;
@@ -145,7 +145,7 @@ public class AppointmentGruService
      * @param strKey
      * @return the demand type _id
      */
-    private int getDemandeTypeId( String strMappingKey )
+    private String getDemandeTypeId( String strMappingKey )
     {
         NotifygruMappingManager mapping = NotifygruMappingManagerHome.findByPrimaryKey( strMappingKey );
 
@@ -155,7 +155,7 @@ public class AppointmentGruService
         }
         else
         {
-            return 0;
+            return StringUtils.EMPTY;
         }
     }
 }
