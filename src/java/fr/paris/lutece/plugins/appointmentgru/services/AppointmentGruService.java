@@ -131,7 +131,7 @@ public class AppointmentGruService
      * @param strKey
      * @return the demand type _id
      */
-    private int getDemandeTypeId( String strMappingKey )
+    private String getDemandeTypeId( String strMappingKey )
     {
         NotifygruMappingManager mapping = NotifygruMappingManagerHome.findByPrimaryKey( strMappingKey );
 
@@ -141,7 +141,7 @@ public class AppointmentGruService
         }
         else
         {
-            return 0;
+            return StringUtils.EMPTY;
         }
     }
 }
