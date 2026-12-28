@@ -45,7 +45,6 @@ import fr.paris.lutece.plugins.genericattributes.business.EntryHome;
 import fr.paris.lutece.plugins.genericattributes.business.Response;
 import fr.paris.lutece.plugins.modulenotifygrumappingmanager.business.NotifygruMappingManager;
 import fr.paris.lutece.plugins.modulenotifygrumappingmanager.business.NotifygruMappingManagerHome;
-import fr.paris.lutece.portal.service.util.AppLogService;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Named;
 
@@ -77,8 +76,6 @@ public class AppointmentGruService
         {
             if ( appointment.getUser( ) != null )
             {
-                AppLogService.debug( "AppointmentGru : GUID from appointment Cuid: {}", appointment.getUser( ).getGuid( ) );
-
                 appointmentGru.setGuid( appointment.getUser( ).getGuid( ) );
             }
 
