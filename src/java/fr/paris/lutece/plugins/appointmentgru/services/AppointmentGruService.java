@@ -33,6 +33,8 @@
  */
 package fr.paris.lutece.plugins.appointmentgru.services;
 
+import fr.paris.lutece.portal.service.util.RepeatedErrorLog;
+import org.apache.logging.log4j.LogManager;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
@@ -55,6 +57,7 @@ import jakarta.inject.Named;
 @Named( AppointmentGruService.BEAN_NAME )
 public class AppointmentGruService
 {
+    private static final RepeatedErrorLog MAPPING_ERRORS = new RepeatedErrorLog( LogManager.getLogger( ) );
     // Beans
     public static final String BEAN_NAME = "appointmentgru.appointmentGruService";
 
@@ -138,6 +141,8 @@ public class AppointmentGruService
         }
         else
         {
+            MAPPING_ERRORS.warnWithoutException( "mapping", "No notifygru mapping for the key '" + strMappingKey
+                    + "': the notifications have no mobile phone number and no type of request" );
             return StringUtils.EMPTY;
         }
     }
